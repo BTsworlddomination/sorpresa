@@ -1,0 +1,500 @@
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #fff9e8, #ffe8f1, #ffd6e7);
+    font-family: Verdana, sans-serif;
+    overflow-x: hidden;
+    /* Optimización Pixel Art general */
+    image-rendering: pixelated;
+}
+
+/* APLICACIÓN DE FUENTE PIXEL ART A TÍTULOS Y BOTONES */
+h1, h2, h3, nav a, .btn, .gift-box, #countdown, .love-counter {
+    font-family: 'Press Start 2P', cursive;
+    line-height: 1.5;
+}
+
+/* MENÚ (ESTILO RECUADRO RETRO) */
+nav {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 20px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+nav a {
+    text-decoration: none;
+    color: #7b4ab8;
+    background: #fff0f7;
+    border: 5px solid #ff69b4; /* Borde pixelado grueso */
+    border-radius: 0; /* Sin curvas */
+    padding: 10px 20px;
+    font-weight: bold;
+    font-size: 0.7rem;
+    box-shadow: 4px 4px 0px #ff1493; /* Sombra sólida bloque */
+    transition: .2s;
+}
+
+nav a:hover {
+    transform: translateY(-3px);
+    background: #ffd6e7;
+    box-shadow: 2px 2px 0px #ff1493;
+}
+
+/* PORTADA */
+.hero {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 100vh;
+    padding: 0 20px;
+}
+
+.hero h1 {
+    font-size: 2rem;
+    color: #8d4dd6;
+    margin-bottom: 20px;
+}
+
+.hero p {
+    width: 70%;
+    color: #6d5a70;
+    font-size: 1rem;
+    line-height: 1.8;
+}
+
+/* BOTÓN PIXEL ART */
+.btn {
+    display: inline-block;
+    margin-top: 30px;
+    text-decoration: none;
+    color: white;
+    background: #ff9ec8;
+    border: 4px solid #fff;
+    border-radius: 0;
+    padding: 15px 25px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    box-shadow: 5px 5px 0px #ff1493;
+    transition: .2s;
+    cursor: pointer;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    box-shadow: 3px 3px 0px #ff1493;
+    background: #ff7bac;
+}
+
+/* SECCIONES ESTILO VIDEOJUEGO CLÁSICO */
+section {
+    width: 80%;
+    max-width: 800px;
+    margin: 100px auto;
+    padding: 40px;
+    background: #fff5fa;
+    border: 6px solid #ff69b4; /* Marco pixel fuerte */
+    border-radius: 0; /* Cuadrado total */
+    box-shadow: 8px 8px 0px #ff1493; /* Sombra en bloque */
+}
+
+section h2 {
+    font-size: 1.2rem;
+    color: #8d4dd6;
+    border-bottom: 4px dashed #ffb6d9;
+    padding-bottom: 15px;
+}
+
+/* CORAZONES PIXELADOS */
+.hearts span {
+    position: fixed;
+    color: #ff7bac;
+    font-size: 45px; /* Más grandes */
+    opacity: .5;
+    animation: float 10s linear infinite;
+    pointer-events: none;
+    image-rendering: pixelated;
+}
+
+.hearts span:nth-child(1) { left: 10%; }
+.hearts span:nth-child(2) { left: 30%; animation-delay: 2s; }
+.hearts span:nth-child(3) { left: 50%; animation-delay: 4s; }
+.hearts span:nth-child(4) { left: 70%; animation-delay: 6s; }
+.hearts span:nth-child(5) { left: 90%; animation-delay: 8s; }
+
+@keyframes float {
+    from { transform: translateY(100vh); }
+    to { transform: translateY(-100px); }
+}
+
+/* ELEMENTOS DE EFECTO */
+.sparkles {
+    font-size: 2rem;
+    animation: blink 2s infinite;
+    margin-bottom: 10px;
+}
+
+@keyframes blink {
+    50% { opacity: .3; }
+}
+
+.locked {
+    text-align: center;
+    color: #8246c0;
+    font-size: 1rem;
+}
+
+/* FONDOS ANIMADOS DE AMBIENTACIÓN */
+.cloud {
+    position: fixed;
+    font-size: 70px;
+    opacity: .35;
+    z-index: -1;
+    animation: cloudMove 40s linear infinite;
+}
+.cloud1 { top: 100px; }
+.cloud2 { top: 250px; animation-delay: 20s; }
+
+@keyframes cloudMove {
+    from { transform: translateX(-200px); }
+    to { transform: translateX(120vw); }
+}
+
+.flower {
+    position: fixed;
+    opacity: .4;
+    z-index: -1;
+    font-size: 35px;
+    animation: floatFlower 8s ease-in-out infinite;
+}
+.flower1 { left: 5%; top: 70%; }
+.flower2 { right: 8%; top: 60%; }
+.flower3 { left: 80%; top: 85%; }
+
+@keyframes floatFlower {
+    50% { transform: translateY(-15px); }
+}
+
+.star {
+    position: fixed;
+    color: white;
+    font-size: 25px;
+    animation: twinkle 2s infinite;
+}
+.star1 { top: 15%; left: 15%; }
+.star2 { top: 30%; right: 20%; }
+.star3 { top: 60%; left: 60%; }
+
+@keyframes twinkle { 50% { opacity: .2; } }
+
+/* BARRA DE PROGRESO MISIÓN PRINCIPAL */
+.progress {
+    width: 100%;
+    height: 35px;
+    background: #ffd8ea;
+    border: 4px solid #ff69b4;
+    border-radius: 0;
+    overflow: hidden;
+    margin-top: 20px;
+}
+
+.bar {
+    width: 50%;
+    height: 100%;
+    background: #ff80b3;
+    animation: loading 2s ease-out;
+}
+
+@keyframes loading {
+    from { width: 0%; }
+    to { width: 50%; }
+}
+
+/* LUNA Y GATOS */
+.moon {
+    text-align: center;
+    font-size: 120px;
+    margin-top: 50px;
+}
+.cats {
+    font-size: 40px;
+    margin-top: -30px;
+    animation: catsBounce 3s infinite;
+}
+@keyframes catsBounce {
+    50% { transform: translateY(-10px); }
+}
+
+/* GALERÍA RETRO SQUARE */
+.gallery-intro {
+    text-align: center;
+    color: #8d4dd6;
+    margin-bottom: 30px;
+    font-size: 0.8rem;
+}
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.photo {
+    width: 280px;
+    background: white;
+    padding: 15px;
+    border: 5px solid #ff69b4;
+    border-radius: 0; /* Cuadrado Pixel */
+    box-shadow: 8px 8px 0px #ff69b4;
+    transition: .3s;
+    transform: rotate(-2deg);
+}
+
+.photo:nth-child(2) { transform: rotate(2deg); }
+.photo:nth-child(3) { transform: rotate(-1deg); }
+
+.photo:hover {
+    transform: scale(1.05) rotate(0deg);
+    box-shadow: 4px 4px 0px #ff69b4;
+}
+
+.photo img {
+    width: 100%;
+    border-radius: 0;
+    display: block;
+}
+
+.photo p {
+    text-align: center;
+    color: #6d5a70;
+    font-size: 0.85rem;
+    margin-top: 12px;
+}
+
+/* SOBRE SECRETO / CARTA */
+.secret {
+    display: none;
+    margin-top: 20px;
+    background: white;
+    padding: 25px;
+    border: 5px solid #ff69b4;
+    border-radius: 0;
+    line-height: 1.8;
+    color: #444;
+}
+
+.envelope {
+    text-align: center;
+    margin: 50px 0;
+}
+
+/* ACORDEONES PISTAS */
+details {
+    margin: 15px 0;
+    background: white;
+    padding: 15px;
+    border: 3px solid #ffb6d9;
+}
+
+summary {
+    cursor: pointer;
+    font-weight: bold;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.7rem;
+}
+
+/* CONTADORES */
+.love-counter {
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: #ff5e9c;
+    margin: 25px 0;
+    text-align: center;
+}
+
+#loveDays {
+    color: #8d4dd6;
+    font-size: 1.2rem;
+}
+
+#countdown {
+    text-align: center;
+    font-size: 1rem;
+    color: #ff1493;
+    padding: 10px;
+}
+
+/* ESTRELLA FUGAZ */
+.shooting-star {
+    position: fixed;
+    top: 20%;
+    left: -100px;
+    width: 120px;
+    height: 3px;
+    background: white;
+    box-shadow: 0 0 10px white;
+    transform: rotate(-20deg);
+    animation: shooting 8s linear infinite;
+    z-index: -1;
+}
+
+@keyframes shooting {
+    0% { left: -200px; top: 15%; opacity: 1; }
+    100% { left: 120%; top: 45%; opacity: 0; }
+}
+
+#hiddenMission {
+    display: none;
+    margin-top: 20px;
+    font-weight: bold;
+    color: #ff5e9c;
+    font-size: 0.8rem;
+}
+
+/* LIBRO CAPÍTULOS */
+.page {
+    background: white;
+    padding: 20px;
+    margin: 20px 0;
+    border-radius: 0;
+    border-left: 8px solid #ff9ec8;
+    border-top: 2px solid #eee;
+    border-right: 2px solid #eee;
+    border-bottom: 2px solid #eee;
+    transition: .3s;
+}
+
+.page:hover {
+    transform: translateX(10px);
+}
+
+.birthday-box {
+    margin-top: 20px;
+    padding: 20px;
+    background: white;
+    border: 4px dashed #ff69b4;
+    text-align: center;
+}
+
+/* REPRODUCTOR DE MÚSICA */
+.music-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 999;
+}
+
+#musicBtn {
+    border: 4px solid #fff;
+    padding: 12px 20px;
+    border-radius: 0;
+    background: #ff9ec8;
+    color: white;
+    font-weight: bold;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.6rem;
+    box-shadow: 4px 4px 0px #ff1493;
+    cursor: pointer;
+}
+
+/* ELEMENTOS GAMER ADICIONALES */
+.xp-bar {
+    width: 100%;
+    height: 25px;
+    background: #444;
+    border: 3px solid #000;
+    margin: 20px 0;
+}
+
+.xp-fill {
+    width: 99%;
+    height: 100%;
+    background: #00ff88;
+}
+
+.fortnite-loot {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    font-size: 0.7rem;
+}
+
+.pixel-trophy {
+    text-align: center;
+    font-size: 30px;
+    letter-spacing: 10px;
+    margin: 20px 0;
+}
+
+.messi-quote {
+    margin-top: 20px;
+    text-align: center;
+    font-style: italic;
+    color: #8d4dd6;
+    font-size: 0.8rem;
+}
+
+.favorites {
+    font-size: 1.5rem;
+    margin: 15px 0;
+    text-align: center;
+    animation: favoritesGlow 3s infinite;
+}
+
+@keyframes favoritesGlow {
+    50% { transform: scale(1.05); opacity: .8; }
+}
+
+/* CAJA MISTERIOSA PIXEL */
+.gift-box {
+    font-size: 100px;
+    cursor: pointer;
+    text-align: center;
+    transition: .2s;
+    user-select: none;
+    margin: 20px 0;
+}
+
+.gift-box:hover {
+    transform: scale(1.1);
+}
+
+#giftMessage {
+    text-align: center;
+    font-size: 0.8rem;
+    color: #ff1493;
+    margin-top: 20px;
+    min-height: 30px;
+}
+
+/* ICONOS FLOTANTES */
+.football { position: fixed; bottom: 40px; left: 40px; font-size: 40px; animation: ballMove 4s ease-in-out infinite; z-index: -1; }
+@keyframes ballMove { 50% { transform: translateY(-20px) rotate(180deg); } }
+
+.barca-badge { position: fixed; top: 180px; right: 20px; font-size: 30px; opacity: .5; }
+
+.pug { position: fixed; bottom: 120px; right: 25px; font-size: 35px; animation: pugJump 3s infinite; }
+@keyframes pugJump { 50% { transform: translateY(-10px); } }
+
+.spiderman { position: fixed; top: 120px; left: 20px; font-size: 35px; animation: swing 4s ease-in-out infinite; }
+@keyframes swing { 50% { transform: rotate(15deg); } }
+
+.dragonball { position: fixed; top: 320px; right: 40px; font-size: 35px; animation: dragonFloat 4s infinite; }
+@keyframes dragonFloat { 50% { transform: translateY(-15px); } }
+
+.chivas-badge { position: fixed; bottom: 180px; left: 30px; font-size: 30px; opacity: .5; animation: chivasFloat 4s ease-in-out infinite; }
+@keyframes chivasFloat { 50% { transform: translateY(-12px); } }
